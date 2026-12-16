@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bgb6xgq00mti3"]
+
+[ext_resource type="Script" uid="uid://cy5pl0y7h7trd" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://dnmbcjq6oc5lk" path="res://assets/flappy_bird_assets/bg.png" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://d37ypdqm4xdpi" path="res://scenes/Pipe.tscn" id="2_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dg27c011g1rlo" path="res://scenes/bird.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://mhmoqgbh3q8y" path="res://scenes/ground.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://ct1xrneavvrdh" path="res://scenes/game_over.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu.tscn" id="7_menu"]
+
+[node name="Main" type="Node" unique_id=1542369163]
+script = ExtResource("1_sugp2")
+pipe_scene = ExtResource("2_tbgi4")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1635437496]
+texture_filter = 1
+texture = ExtResource("2_jyhfs")
+offset = Vector2(432, 384)
+
+[node name="Bird" parent="." unique_id=1558700185 instance=ExtResource("3_tbgi4")]
+texture_filter = 1
+
+[node name="Ground" parent="." unique_id=662782959 instance=ExtResource("4_jyhfs")]
+z_index = 1
+texture_filter = 1
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=575566922]
+wait_time = 1.5
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1200805944]
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.5
+offset_right = 34.5
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 6
+text = "SCORE: 0"
+
+[node name="GameOver" parent="." unique_id=2129394909 instance=ExtResource("6_tefeu")]
+
+[node name="MainMenu" parent="." instance=ExtResource("7_menu")]

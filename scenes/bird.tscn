@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dg27c011g1rlo"]
+
+[ext_resource type="Texture2D" uid="uid://dljqqe4ngu0c1" path="res://assets/pixilart-sprite (3).png" id="1_3po83"]
+[ext_resource type="Script" uid="uid://bqprsim3mt1wi" path="res://scripts/bird.gd" id="2_hq4t0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twsrt"]
+atlas = ExtResource("1_3po83")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7mtg"]
+atlas = ExtResource("1_3po83")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bdh3x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twsrt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7mtg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jggmu"]
+radius = 22.0
+
+[node name="Bird" type="CharacterBody2D" unique_id=1558700185]
+script = ExtResource("2_hq4t0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1212428709]
+sprite_frames = SubResource("SpriteFrames_bdh3x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=156381891]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_jggmu")

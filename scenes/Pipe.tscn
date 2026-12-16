@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d37ypdqm4xdpi"]
+
+[ext_resource type="Script" uid="uid://decbywavdvvda" path="res://scripts/pipe.gd" id="1_kwlx4"]
+[ext_resource type="Texture2D" uid="uid://bn5mshn21xked" path="res://assets/pixil-layer-Background (1).png" id="2_b7jht"]
+
+[node name="Pipe" type="Area2D" groups=["pipes"]]
+script = ExtResource("1_kwlx4")
+pipe_texture = ExtResource("2_b7jht")
+
+[node name="ScoreArea" type="Area2D" parent="."]
